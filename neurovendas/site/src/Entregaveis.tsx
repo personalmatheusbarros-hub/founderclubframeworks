@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { montaEntregaveis } from './entregaveis'
+import { montaEntregaveis } from './vitrine-horizontal'
 
 const CARDS = [
   ['Aulas gravadas', 'Método para abordar e conduzir', 'Aulas objetivas para aprender abordagem, qualificação, condução da conversa e fechamento, com mais segurança na prática.'],
