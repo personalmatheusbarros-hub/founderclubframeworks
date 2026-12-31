@@ -1,4 +1,4 @@
-# A ciência por trás do sim: corpo do site (v2)
+# A ciência por trás do sim: corpo do site (v3)
 
 Só o texto e a estrutura, sem design. A ordem das seções segue o site do reel. O que está entre `[colchetes]` depende de você.
 
@@ -13,7 +13,7 @@ Só o texto e a estrutura, sem design. A ordem das seções segue o site do reel
 > Sabe dizer por quê?
 
 ## 1. Menu
-`O sim` · `O cliente` · `O vendedor` · `O atlas` · `A ciência` · `O mapa`
+`O sim` · `O cliente` · `O vendedor` · `O atlas` · `A ciência` · `Fevereiro`
 Botão: **Fazer o teste**
 
 ## 2. Primeira tela
@@ -175,6 +175,26 @@ Silvio Santos começou assim, aos 14 anos, vendendo capinha de título de eleito
 
 Botão: **Fazer a Feira de 7 Dias**
 
+## 7.2 O momento da dúvida
+*Novo. A tela escurece e só um ponto de luz fica pulsando entre SIM e NÃO. Conteúdo completo no arquivo 5.*
+
+# "Vou pensar."
+
+Antes de querer, o cliente tem medo de ficar sem.
+Depois de querer, ele tem medo de errar.
+
+Uma pesquisa com milhões de conversas de venda estimou que de 40% a 60% dos negócios qualificados terminam sem decisão. Nem sim, nem não.
+
+**O que fazer nesse instante: CALMA**
+
+- **Cale** por três segundos.
+- **Aprofunde** com uma pergunta.
+- **Livre:** diga que a pessoa pode recusar.
+- **Minimize** o risco.
+- **Aponte** um caminho e marque o próximo passo.
+
+`Dixon e McKenna, The JOLT Effect · pesquisa de consultoria, principalmente vendas entre empresas`
+
 ## 8. O teste
 *Novo, não existe no reel. É a peça feita para ser compartilhada.*
 
@@ -200,6 +220,7 @@ Botão: **Fazer a Feira de 7 Dias**
 - **Decifrador:** Você lê pessoas. O risco é ficar lendo e não virar a página. *Esta semana:* quando perceber o sim, peça.
 
 Botão de compartilhar: **"Eu vendo como [perfil]. E você?"**
+Depois do resultado: **Treinar isso ao vivo em fevereiro** (leva ao formulário)
 Nota obrigatória: `Ferramenta de reflexão criada para este site. Não é um teste psicológico validado.`
 
 ## 9. Ciência sem conversa fiada
@@ -243,14 +264,16 @@ Nota obrigatória: `Ferramenta de reflexão criada para este site. Não é um te
 
 Rascunho: *"[Nome] estuda o que acontece entre o 'só estou olhando' e o 'eu levo'. [Uma linha de história real.] [Um número que possa ser comprovado.]"*
 
-## 13. Por onde começar
-*No reel: três cartões de preço.*
+## 13. O treinamento de fevereiro
+*No reel: três cartões de preço. Aqui, três cartões do que acontece no treinamento.*
 
-| O Teste | **O Mapa** (destaque) | O Guia ao Lado |
+## Um mapa se lê. Depois, se anda.
+
+| Você pratica | Você é corrigido | Você leva para a rua |
 |---|---|---|
-| Grátis | `[preço]` | `[preço]` |
-| Seu perfil e um exercício para a semana | O caminho completo, em 4 etapas | O caminho com acompanhamento do especialista |
-| **Fazer o teste** | **Entrar na lista** | **Conversar** |
+| Vende para pessoas diferentes, em situações reais | Alguém mostra o que você não percebeu, na hora | Sai com uma meta escrita e quatro semanas de acompanhamento |
+
+`O formato acima é a proposta. Confirmar antes de publicar.`
 
 ## 14. Perguntas
 
@@ -260,11 +283,28 @@ Rascunho: *"[Nome] estuda o que acontece entre o 'só estou olhando' e o 'eu lev
 
 **É ciência mesmo?** Os estudos estão citados, com os limites de cada um. Onde há dúvida, a gente avisa.
 
+**O treinamento já está à venda?** Ainda não. A lista recebe data, cidade e valor primeiro. Entrar nela é grátis e não obriga a nada.
+
+**Tenho vergonha de praticar na frente dos outros.** Muita gente tem. É melhor errar ali do que na frente do cliente.
+
 **Vou vender mais?** Depende do seu produto, do seu mercado e do quanto você pratica. O que a gente entrega é um jeito melhor de enxergar a venda.
 
-## 15. Fim
+## 15. Fim: a lista de fevereiro
+*Formulário, mensagens e calendário no arquivo 6.*
 
-# O próximo sim começa antes da sua primeira palavra.
+Etiqueta: `Fevereiro de 2027 · [cidade]`
 
-Botão: **Descobrir como eu vendo**
+# Você já leu o mapa. Agora venha andar.
+
+Um treinamento de vendas em que você vende. Você pratica, erra, recebe correção e tenta de novo.
+
+**Nome** · **WhatsApp** · **O que mais te trava?** `Está caro` `Vou pensar` `O cliente some` `Tenho vergonha de vender`
+
+☐ Quero receber no WhatsApp informações sobre o treinamento de fevereiro. Posso sair quando quiser.
+
+Botão: **Quero entrar na lista**
+Embaixo: `Entrar na lista não é compra. Você recebe a data, o local e o valor antes de abrir para todos.`
+
+*Reservado até ter prova: "O maior treinamento prático de vendas do Brasil".*
+
 Rodapé: `Fontes` · `Privacidade` · `Contato`

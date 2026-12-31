@@ -3,7 +3,7 @@
 Responda do jeito que vier, até por áudio transcrito. **As cinco primeiras destravam o design.** O resto pode vir depois.
 
 ## Destravam o site
-1. **O que a pessoa faz no fim?** Deixa o contato, chama no WhatsApp ou compra? *(Sugiro: faz o teste e deixa o contato)*
+1. ~~O que a pessoa faz no fim?~~ **Respondido:** deixa o contato para o treinamento de fevereiro.
 2. **Quem é o público principal?** Vendedor, dono de negócio ou qualquer pessoa? *(Sugiro: quem vende o próprio serviço ou produto)*
 3. **O nome fica "A ciência por trás do sim"?**
 4. **Verde neon igual ao do reel ou outra cor com o mesmo efeito?**
@@ -36,3 +36,11 @@ Responda do jeito que vier, até por áudio transcrito. **As cinco primeiras des
 23. Tem logo, fontes ou cores?
 24. O que você mais gostou no site do reel: o fundo de luz, os cartões ou o movimento ao rolar?
 25. Qual palavra nunca pode aparecer?
+
+## O treinamento de fevereiro
+26. Qual a data? *(Sugiro 27 e 28, longe do Carnaval)*
+27. Qual a cidade e o local?
+28. Quantas vagas e qual o preço?
+29. Quem corrige os participantes, além do especialista?
+30. Que número prova que é "o maior"?
+31. Qual WhatsApp recebe os contatos e quem responde?
