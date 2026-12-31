@@ -1,0 +1,6 @@
+node_modules
+dist
+.wix
+.astro
+.env*
+src/pagina.html

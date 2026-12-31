@@ -7,6 +7,7 @@ import { MetalButton } from './components/metal-button'
 import ProgressMetricCard from './components/ui/progress-metric-card'
 import { DIAS, FAQ, GATILHOS, MITOS, MUDA, PERFIS, QUIZ, TRAVAS, VIAS } from './dados'
 import { FONTES } from './fontes'
+import { enviaContato } from './wix'
 
 type Campos = { nome: string; zap: string; trava: string; aceite: boolean }
 type Guardado = { respostas?: number[]; campos?: Campos }
@@ -28,7 +29,7 @@ export default function App() {
     <>
       <Luz />
       <div className="abre" aria-hidden="true"><p>Você decidiu entrar aqui.</p><p><em>Sabe dizer por quê?</em></p></div>
-      <header className="topo"><a className="topo__marca" href="#inicio">A ciência do sim</a><nav aria-label="Principal"><a href="#painel">O painel</a><a href="#conversa">A conversa</a><a href="#cerebro">O cérebro</a><a href="#recebe">O que você recebe</a></nav><a className="topo__cta" href="#fevereiro">Fevereiro</a></header>
+      <header className="topo"><a className="topo__marca" href="#inicio">A ciência do sim</a><nav aria-label="Principal"><a href="#painel">O painel</a><a href="#conversa">A conversa</a><a href="#cerebro">O cérebro</a><a href="#recebe">O que você recebe</a></nav><a className="topo__cta" href="#lista">Entrar na lista</a></header>
       <main>
         <section id="inicio" className="hero" data-g="1">
           <h1>A ciência por trás do <em>sim</em></h1>
@@ -49,14 +50,14 @@ export default function App() {
         <Entregaveis />
         <Feira />
         <section className="faixa" data-g=".15"><div className="dentro lado lado--topo"><h2>Depois que você enxerga, não dá para desver</h2><ul className="muda">{MUDA.map(([a, b]) => <li key={a}><b>{a}</b>{b}</li>)}</ul></div></section>
-        <section id="fevereiro" className="faixa fim" data-g="1"><div className="dentro lado">
-          <div><h2>Você já leu o mapa. Agora venha <em>andar.</em></h2><p className="sub">Fevereiro de 2027, cidade em breve. Um treinamento em que você vende, erra, recebe correção na hora e tenta de novo. Depois, quatro semanas de acompanhamento.</p></div>
+        <section id="lista" className="faixa fim" data-g="1"><div className="dentro lado">
+          <div><h2>Você já leu o mapa. Agora venha <em>andar.</em></h2><p className="sub">Um treinamento ao vivo em que você vende, erra, recebe correção na hora e tenta de novo. Depois, quatro semanas de acompanhamento.</p></div>
           <Lista c={campos} set={setCampos} /></div></section>
         <section className="faixa" data-g=".1"><div className="dentro lado lado--topo"><h2>Perguntas</h2><div>{FAQ.map(([a, b]) => <details key={a}><summary>{a}</summary><p>{b}</p></details>)}</div></div></section>
       </main>
       <footer className="dentro rodape">
         <details><summary>Fontes</summary><ul>{FONTES.map(([t, u]) => <li key={u}><a href={u}>{t}</a></li>)}</ul></details>
-        <details><summary>Privacidade</summary><p>Seu nome, seu WhatsApp e sua resposta servem só para falar com você sobre o treinamento de fevereiro. Você pode sair da lista e pedir para apagar seus dados quando quiser.</p></details>
+        <details><summary>Privacidade</summary><p>Seu nome, seu WhatsApp e sua resposta servem só para falar com você sobre o treinamento. Você pode sair da lista e pedir para apagar seus dados quando quiser.</p></details>
         <p>A ciência por trás do sim</p>
       </footer>
     </>
@@ -158,7 +159,7 @@ function Teste({ r, set }: { r: number[]; set: (r: number[]) => void }) {
       <h3 ref={titulo} tabIndex={-1} className="teste__nome">{nome}</h3>
       {topo.map(p => <p key={p.nome} className="teste__txt">{topo.length > 1 && <b>{p.nome}. </b>}{p.texto} <em>Esta semana: {p.semana}</em></p>)}
       <div className="teste__mix">{PERFIS.map((p, i) => <div key={p.nome}><span>{p.nome}</span><i><i style={{ width: `${(k[i] / 6) * 100}%`, background: p.cor }} /></i><span>{k[i]}</span></div>)}</div>
-      <div className="teste__acoes"><a className="solido" href="#fevereiro">Treinar isso em fevereiro</a><button type="button" className="contorno" onClick={() => navigator.clipboard.writeText(frase).then(() => setCopiado('Copiado'), () => setCopiado(frase))}>{copiado || 'Copiar para compartilhar'}</button></div>
+      <div className="teste__acoes"><a className="solido" href="#lista">Treinar isso ao vivo</a><button type="button" className="contorno" onClick={() => navigator.clipboard.writeText(frase).then(() => setCopiado('Copiado'), () => setCopiado(frase))}>{copiado || 'Copiar para compartilhar'}</button></div>
       <button type="button" className="volta" onClick={() => vai([])}>Refazer o teste</button>
       <p className="nota">Ferramenta de reflexão criada para este site. Não é um teste psicológico validado.</p>
     </div>
@@ -178,27 +179,35 @@ function Feira() {
   )
 }
 
+// dentro do Claude ou aberto direto do computador, a página é só uma prévia e não tem para onde enviar
+const PREVIA = 'claude' in window || location.protocol === 'file:'
 function Lista({ c, set }: { c: Campos; set: (c: Campos) => void }) {
-  const [erro, setErro] = useState(''), [pronto, setPronto] = useState('')
+  const [erro, setErro] = useState(''), [pronto, setPronto] = useState(''), [enviando, setEnviando] = useState(false)
   const okRef = useRef<HTMLDivElement>(null)
   useEffect(() => { if (pronto) okRef.current?.focus() }, [pronto])
-  const envia = (e: FormEvent) => {
+  const envia = async (e: FormEvent) => {
     e.preventDefault()
+    if (enviando) return
     const z = c.zap.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '')
     const er = !c.nome.trim() ? ['Escreva seu nome.', 'nome'] : !/^\d{10,11}$/.test(z) ? ['Confira o WhatsApp: DDD e número.', 'zap'] : !c.trava ? ['Escolha o que mais te trava.', 'trava0'] : !c.aceite ? ['Marque a caixa para a gente poder falar com você.', 'aceite'] : null
     if (er) { setErro(er[0]); document.getElementById(er[1])?.focus(); return }
-    // TODO antes de divulgar: enviar { nome, z, trava } para o destino escolhido e tirar o aviso de prévia
+    if (!PREVIA) {
+      setEnviando(true)
+      const foi = await enviaContato({ nome: c.nome.trim(), whatsapp: '+55' + z, trava: c.trava }).then(() => true, () => false)
+      setEnviando(false)
+      if (!foi) { setErro('Não consegui enviar agora. Seus dados continuam aqui: tente de novo em instantes.'); return }
+    }
     setPronto(c.nome.trim()); set(VAZIO); setErro('')
   }
-  if (pronto) return <div className="lista" ref={okRef} tabIndex={-1}><h3>Pronto, {pronto}.</h3><p>Enquanto fevereiro não chega, comece pela Feira de 7 Dias.</p><a className="solido" href="#feira">Começar o dia 1</a><p className="nota">Versão de prévia: este contato ainda não foi salvo nem enviado.</p></div>
+  if (pronto) return <div className="lista" ref={okRef} tabIndex={-1}><h3>Pronto, {pronto}.</h3><p>Enquanto o treinamento não chega, comece pela Feira de 7 Dias.</p><a className="solido" href="#feira">Começar o dia 1</a>{PREVIA && <p className="nota">Versão de prévia: este contato não foi salvo nem enviado.</p>}</div>
   return (
     <form className="lista" noValidate onSubmit={envia} onChange={() => setErro('')}>
       <label htmlFor="nome">Como podemos te chamar?</label><input id="nome" autoComplete="given-name" maxLength={80} value={c.nome} onChange={e => set({ ...c, nome: e.target.value })} />
       <label htmlFor="zap">Seu WhatsApp com DDD</label><input id="zap" type="tel" autoComplete="tel-national" placeholder="(11) 90000-0000" maxLength={20} value={c.zap} onChange={e => set({ ...c, zap: e.target.value })} />
       <fieldset><legend>Hoje, o que mais te trava?</legend><div className="lista__chips">{TRAVAS.map((t, i) => <label key={t}><input type="radio" id={`trava${i}`} name="trava" checked={c.trava === t} onChange={() => set({ ...c, trava: t })} /><span>{t}</span></label>)}</div></fieldset>
-      <label className="lista__ace"><input type="checkbox" id="aceite" checked={c.aceite} onChange={e => set({ ...c, aceite: e.target.checked })} /><span>Quero receber no WhatsApp informações sobre o treinamento de fevereiro. Posso sair quando quiser.</span></label>
+      <label className="lista__ace"><input type="checkbox" id="aceite" checked={c.aceite} onChange={e => set({ ...c, aceite: e.target.checked })} /><span>Quero receber no WhatsApp informações sobre o treinamento. Posso sair quando quiser.</span></label>
       {erro && <p className="lista__erro" role="alert">{erro}</p>}
-      <MetalButton type="submit">Quero entrar na lista</MetalButton>
+      <MetalButton type="submit">{enviando ? 'Enviando…' : 'Quero entrar na lista'}</MetalButton>
       <p className="nota">Entrar na lista não é compra. Você recebe a data, o local e o valor antes de abrir para todos.</p>
     </form>
   )
