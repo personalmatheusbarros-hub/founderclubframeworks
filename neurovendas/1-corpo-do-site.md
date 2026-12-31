@@ -1,4 +1,4 @@
-# A ciência por trás do sim: corpo do site (v1)
+# A ciência por trás do sim: corpo do site (v2)
 
 Só o texto e a estrutura, sem design. A ordem das seções segue o site do reel. O que está entre `[colchetes]` depende de você.
 
@@ -13,7 +13,7 @@ Só o texto e a estrutura, sem design. A ordem das seções segue o site do reel
 > Sabe dizer por quê?
 
 ## 1. Menu
-`O sim` · `O cliente` · `O vendedor` · `A ciência` · `O mapa`
+`O sim` · `O cliente` · `O vendedor` · `O atlas` · `A ciência` · `O mapa`
 Botão: **Fazer o teste**
 
 ## 2. Primeira tela
@@ -59,6 +59,9 @@ O produto não mudou. Mudou o que a pessoa esperava dele.
 
 `Richard Thaler, 1985 · cenário hipotético`
 
+**E quando é de verdade?** Em 2018, uma rede popular pôs sapatos de US$ 20 numa falsa loja de luxo. Teve par vendido por centenas de dólares, com etiqueta de até US$ 640. Depois, a rede contou a verdade e devolveu o dinheiro.
+`Payless, campanha "Palessi", 2018`
+
 ## 4. O que dispara
 *No reel: cartões com exemplos reais de uso.*
 
@@ -96,6 +99,39 @@ Mesma prateleira, preços parecidos. Pergunte a quem comprou e quase ninguém va
 
 `North, Hargreaves e McKendrick, 1999 · duas semanas em um supermercado britânico`
 
+## 5.1 O atlas do sim
+*Novo. Mapa navegável: a pessoa toca num lugar ou numa data e abre a curiosidade. Conteúdo completo no arquivo 4.*
+
+## Onde, quando e por que a gente compra
+
+**Lugares**
+- **O metrô.** Um gênio do violino tocou de graça. Sete pessoas pararam. 1.070 passaram direto.
+- **O aeroporto.** Onde se espera mais, se compra mais.
+- **O supermercado.** O cheiro, a música e a provinha trabalham antes do vendedor.
+
+**Datas**
+- **Natal:** R$ 103,7 bilhões. "Não posso errar com quem eu amo."
+- **Dia das Mães:** R$ 14,47 bilhões. Quase o dobro do Dia dos Pais.
+- **Segunda-feira:** um pequeno Ano-Novo toda semana.
+
+`Projeções da CNC para 2026`
+
+## 5.2 Seis caminhos no cérebro
+*Novo. Aproveita o diagrama de linhas de luz do reel: cada caminho acende ao toque.*
+
+## Todo sim percorre um caminho.
+
+| Caminho | A frase | Como virar |
+|---|---|---|
+| **Querer** | "Eu quero" | Mostre o próximo passo |
+| **Doer** | "E se der errado?" | Diminua o risco antes do preço |
+| **Valer** | "Vale a pena" | Mude a comparação |
+| **Lembrar** | "Eu confio" | Ligue a algo que a pessoa já viveu |
+| **Repetir** | "O de sempre" | Entre na rotina |
+| **Frear** | "Deixa eu pensar" | Dê espaço |
+
+`Mapa simplificado. O cérebro não tem um botão de compra.`
+
 ## 6. A virada
 *No reel: um cartão pequeno que cresce até ocupar a tela.*
 
@@ -127,6 +163,17 @@ Qual deles é você quando o cliente diz "vou pensar"?
 | **O Decifrador** | Pergunta, percebe e adapta | Pode demorar demais lendo e não fechar |
 
 Botão: **Descobrir o meu**
+
+## 7.1 Onde nascem os vendedores
+*Novo. Faixa de fotos reais: feira, 25 de Março, porta a porta.*
+
+## A melhor escola de vendas pode não ter sala.
+
+A feira ensina a chamar atenção. A rua ensina a perceber quem para. A porta fechada ensina a bater na próxima.
+
+Silvio Santos começou assim, aos 14 anos, vendendo capinha de título de eleitor.
+
+Botão: **Fazer a Feira de 7 Dias**
 
 ## 8. O teste
 *Novo, não existe no reel. É a peça feita para ser compartilhada.*

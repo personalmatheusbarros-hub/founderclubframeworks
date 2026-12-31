@@ -6,7 +6,7 @@ Feita em 31/12/2026. Base: buscas na web e dados do vidIQ. Li resumos e trechos 
 
 1. **O nome "Neurovendas" já tem dona na cabeça do público.** Carol Iasmim tem 2 milhões de seguidores e um curso com esse nome. A bio dela diz "Te ensino a vender qualquer coisa sem mimimi". Se a sua promessa for "vender qualquer coisa", você parece cópia. **"A ciência por trás do sim"** é mais sua. Use "neurovendas" como assunto e termo de busca.
 2. **O espaço livre é a honestidade.** Boa parte do mercado repete "95% inconsciente" e "cérebro reptiliano". Mostrar o que é mito dá autoridade e rende vídeo.
-3. **"Triplo do preço" ainda não tem prova.** O estudo da cerveja dá cerca de 1,8 vez (US$ 2,65 contra US$ 1,50). Para dizer "três vezes", fotografe um caso real, com as duas etiquetas.
+3. **O "triplo do preço" agora tem prova melhor.** O estudo da cerveja dá cerca de 1,8 vez. Já na falsa loja de luxo Palessi, sapatos de US$ 20 a US$ 40 saíram por centenas de dólares ([CBS](https://www.cbsnews.com/amp/news/payless-sold-discount-shoes-at-luxury-prices-and-it-worked)). Foi campanha publicitária, então apresente como caso, não como estudo.
 
 ## 2. A ciência
 
