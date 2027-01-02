@@ -1,13 +1,14 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { DIAS, FAQ, GATILHOS, MUDA, VIAS } from './dados'
 import type { montaCerebro } from './cerebro3d'
 import type { montaMultidao } from './fundos'
 import { montaCerebro as criaCerebro } from './cerebro3d'
-import { montaMapa, montaMultidao as criaMultidao } from './fundos'
+import feiraFoto from './feira.jpg?inline'
+import { montaMultidao as criaMultidao } from './fundos'
 import olhoFoto from './olho.jpg?inline'
 import olhoVideo from './olho.mp4?inline'
 import { calmo } from './palco'
-import { ligaSom, toca } from './som'
+import { montaRedes } from './redes3d'
 
 const Icone = ({ d, className }: { d: string; className?: string }) => <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
 
@@ -20,7 +21,7 @@ export function Cerebro() {
     io.observe(caixa.current!)
     return () => { io.disconnect(); motor.current?.fim(); motor.current = null }
   }, [])
-  const vai = (i: number) => { set(i); motor.current?.escolhe(i); toca(i, true) }
+  const vai = (i: number) => { set(i); motor.current?.escolhe(i) }
   const v = VIAS[n]
   return (
     <section id="cerebro" className="faixa cer" data-g=".12">
@@ -83,16 +84,15 @@ const DESENHOS = [
 const HOJE = ['Diga por que o seu preço é esse antes de falar em desconto.', 'Entre na sua loja, ou abra a sua página, como se fosse cliente. Anote a primeira coisa que sentiu.', 'Pergunte: “o que acontece se você deixar como está?”', 'Coloque o produto na mão do cliente logo no começo da conversa.', 'Ligue uma semana depois da entrega e pergunte como foi.', 'Mostre três opções e diga qual você escolheria, e por quê.']
 const Desenho = ({ i }: { i: number }) => <svg className="gat__des" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{DESENHOS[i]}</svg>
 export function Gatilhos() {
-  const [n, set] = useState(0), [dentro, setDentro] = useState(false), [som, setSom] = useState(true)
+  const [n, set] = useState(0), [dentro, setDentro] = useState(false)
   const volta = useRef<HTMLButtonElement>(null), cartas = useRef<HTMLButtonElement[]>([]), tocou = useRef(false)
   useEffect(() => { if (dentro) volta.current?.focus({ preventScroll: true }); else if (tocou.current) cartas.current[n]?.focus({ preventScroll: true }) }, [dentro])
-  const abre = (i: number) => { if (i !== n) { set(i); toca(i) } }
-  const entra = (i: number) => { tocou.current = true; set(i); setDentro(true); toca(i, true) }
-  const anda = (d: number) => { const i = (n + d + 6) % 6; set(i); toca(i, true) }
+  const abre = (i: number) => { if (i !== n) { set(i) } }
+  const entra = (i: number) => { tocou.current = true; set(i); setDentro(true) }
+  const anda = (d: number) => { const i = (n + d + 6) % 6; set(i) }
   return (
     <section id="gatilhos" className="faixa" data-g=".1"><div className="dentro">
-      <div className="gat__topo"><div><h2>Seis coisas que mexem com a decisão</h2><p className="sub">Passe por cima ou toque para abrir. Clique para entrar.</p></div>
-        <button type="button" className="contorno gat__som" aria-pressed={som} onClick={() => { const v = !som; setSom(v); ligaSom(v); if (v) toca(3, true) }}><Icone d={som ? 'M4 9v6h4l5 4V5L8 9ZM16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12' : 'M4 9v6h4l5 4V5L8 9ZM17 9.500l5 5M22 9.500l-5 5'} />{som ? 'Som ligado' : 'Som desligado'}</button></div>
+      <div className="gat__topo"><div><h2>Seis coisas que mexem com a decisão</h2><p className="sub">Passe por cima ou toque para abrir. Clique para entrar.</p></div></div>
       {!dentro
         ? <div className="sanfona gat">{GATILHOS.map(([t, a], i) => <button key={t} ref={e => { if (e) cartas.current[i] = e }} type="button" aria-expanded={i === n} onPointerEnter={e => { if (e.pointerType === 'mouse') abre(i) }} onFocus={e => { if (e.currentTarget.matches(':focus-visible')) abre(i) }} onClick={() => (i === n ? entra(i) : abre(i))}
           onPointerMove={e => { if (e.pointerType !== 'mouse') return; const r = e.currentTarget.getBoundingClientRect(), s = e.currentTarget.style; s.setProperty('--x', `${((e.clientX - r.left) / r.width - 0.5) * 2}`); s.setProperty('--y', `${((e.clientY - r.top) / r.height - 0.5) * 2}`) }}><Desenho i={i} /><b>{t}</b><span hidden={i !== n}>{a}<em className="gat__entra">Entrar</em></span></button>)}</div>
@@ -106,16 +106,41 @@ export function Gatilhos() {
 }
 
 const CHAVE = 'feira-7-dias'
-const SINAIS = ['M4 10h16l-1.500-5h-13ZM5 10v10h14V10M10 20v-6h4v6', 'M4 5h11v8H9l-4 3v-3H4ZM17 9h3v8h-1v3l-4-3h-4', 'M19 5 5 19M7.500 9a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3ZM16.500 18a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3Z', 'M6 8h12l1 12H5ZM9 8a3 3 0 0 1 6 0', 'M9 9a3 3 0 1 1 4 2.800c-.7.300-1 .8-1 1.700M12 17.500v.01M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z', 'M9 6v12M15 6v12', 'M6 4h3l1.500 4-2 1.500a10 10 0 0 0 5 5l1.500-2 4 1.500v3a2 2 0 0 1-2 2A15 15 0 0 1 4 6a2 2 0 0 1 2-2Z']
+/** A foto sai do quadro ao lado do texto, desce e cresce até tomar a largura toda, no ritmo da rolagem. */
 export function Feira() {
   const [ok, set] = useState<number[]>(() => { try { return JSON.parse(localStorage.getItem(CHAVE) || '[]') } catch { return [] } })
-  const troca = (i: number) => { const n = ok.includes(i) ? ok.filter(x => x !== i) : [...ok, i]; set(n); toca(i, n.length > ok.length); try { localStorage.setItem(CHAVE, JSON.stringify(n)) } catch { /* sem armazenamento, vale só nesta visita */ } }
+  const [n, setN] = useState(0), linha = useRef<HTMLDivElement>(null), ini = useRef<HTMLDivElement>(null), fim = useRef<HTMLDivElement>(null), foto = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    let raf = 0
+    const f = () => {
+      raf = 0
+      const s = foto.current!.style, a = ini.current!, b = fim.current!
+      if (innerWidth < 768) { s.cssText = ''; return }
+      const topo = linha.current!.getBoundingClientRect().top, bruto = Math.min(1, Math.max(0, (innerHeight * 0.34 - topo) / Math.min(innerHeight * 0.65, 460))), p = bruto * bruto * (3 - 2 * bruto), m = (x: number, y: number) => `${(x + (y - x) * p).toFixed(1)}px`
+      s.top = m(a.offsetTop, b.offsetTop); s.left = m(a.offsetLeft, b.offsetLeft); s.width = m(a.offsetWidth, b.offsetWidth); s.height = m(a.offsetHeight, b.offsetHeight)
+    }
+    const pede = () => { raf ||= requestAnimationFrame(f) }
+    f(); addEventListener('scroll', pede, { passive: true })
+    const ro = new ResizeObserver(pede); ro.observe(linha.current!)
+    return () => { cancelAnimationFrame(raf); removeEventListener('scroll', pede); ro.disconnect() }
+  }, [])
+  const feito = ok.includes(n)
+  const marca = () => { const x = feito ? ok.filter(i => i !== n) : [...ok, n]; set(x); try { localStorage.setItem(CHAVE, JSON.stringify(x)) } catch { /* sem armazenamento, vale só nesta visita */ } }
   return (
-    <section id="feira" className="faixa" data-g=".55"><div className="dentro">
-      <h2>A melhor escola de vendas pode não ter sala</h2><p className="sub">Silvio Santos começou aos 14 anos, vendendo na rua. A sua Feira de 7 Dias começa hoje: toque no que você já fez.</p>
-      <div className="varal"><div className="varal__rola"><svg className="varal__corda" viewBox="0 0 1400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q700 118 1400 8" /></svg>
-        <ol>{DIAS.map((d, i) => <li key={d} style={{ '--i': i, '--d': `${Math.round(55 * (1 - ((i - 3) / 3.5) ** 2))}px` } as CSSProperties}><button type="button" aria-pressed={ok.includes(i)} onClick={() => troca(i)}><span className="varal__n"><b>{i + 1}</b><Icone d={SINAIS[i]} /></span><span>{d}</span></button></li>)}</ol></div></div>
-      <p className="feira__conta" aria-live="polite">{ok.length === 7 ? 'Feira completa. Agora você já vende diferente.' : `${ok.length} de 7 dias feitos`}</p>
+    <section id="feira" className="rua" data-g="0"><div className="rua__cx">
+      <div className="rua__tit"><h2>A melhor escola de vendas pode não ter sala.</h2></div>
+      <div className="rua__linha" ref={linha}>
+        <div className="rua__txt">
+          <p>Silvio Santos começou aos 14 anos, vendendo na rua. A sua Feira de 7 Dias começa hoje.</p>
+          <div className="rua__dia"><p aria-live="polite"><b>Dia {n + 1}</b>{DIAS[n]}</p>
+            <div className="rua__dias" role="group" aria-label="Dias da feira">{DIAS.map((_, i) => <button key={i} type="button" aria-pressed={i === n} aria-label={`Dia ${i + 1}${ok.includes(i) ? ', feito' : ''}`} className={ok.includes(i) ? 'foi' : ''} onClick={() => setN(i)}>{i + 1}</button>)}</div>
+            <button type="button" className="rua__rola" aria-pressed={feito} onClick={marca}><span>{feito ? 'Feito' : 'Já fiz este dia'}</span><span aria-hidden="true">{feito ? 'Desmarcar' : 'Marcar como feito'}</span></button>
+            <p className="rua__conta" aria-live="polite">{ok.length === 7 ? 'Feira completa. Agora você já vende diferente.' : `${ok.length} de 7 dias feitos`}</p></div>
+        </div>
+        <div ref={ini} />
+        <div className="rua__fim" ref={fim} />
+        <div className="rua__foto" ref={foto}><img src={feiraFoto} alt="Feirante oferece um pedaço de laranja para um cliente provar" /></div>
+      </div>
     </div></section>
   )
 }
@@ -133,7 +158,7 @@ export function Visao() {
     io.observe(v)
     return () => { io.disconnect(); v.removeAttribute('src'); v.load(); URL.revokeObjectURL(url) }
   }, [])
-  const vai = (i: number) => { if (i === n) return; set(i); toca(i); if (!calmo() && video.current!.readyState > 1) video.current!.currentTime = PISCA }
+  const vai = (i: number) => { if (i === n) return; set(i); if (!calmo() && video.current!.readyState > 1) video.current!.currentTime = PISCA }
   return (
     <section id="visao" className="faixa" data-g="0"><div className="bloco visao">
       <div className="visao__olho"><video ref={video} poster={olhoFoto} muted loop playsInline preload="auto" aria-label="Olho azul de uma mulher, bem de perto, piscando" /></div>
@@ -145,7 +170,12 @@ export function Visao() {
 
 export function Mapa() {
   const cv = useRef<HTMLCanvasElement>(null)
-  useEffect(() => montaMapa(cv.current!), [])
+  useEffect(() => {
+    let fim = () => {}
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); fim = montaRedes(cv.current!) } }, { rootMargin: '900px' })
+    io.observe(cv.current!)
+    return () => { io.disconnect(); fim() }
+  }, [])
   return <canvas ref={cv} className="fim__mapa" aria-hidden="true" />
 }
 
@@ -158,7 +188,7 @@ export function Perguntas() {
       <h2>O que você quer saber?</h2>
       <div className="duv">
         <div className="duv__tela" aria-live="polite" key={n}><Icone d={SELOS[n]} /><div><h3>{FAQ[n][0]}</h3><p>{FAQ[n][1]}</p></div></div>
-        <ul>{FAQ.map(([a, b], i) => <li key={a}><button type="button" aria-pressed={i === n} onPointerEnter={e => { if (e.pointerType === 'mouse' && i !== n) { set(i); toca(i) } }} onClick={() => { set(i); toca(i) }}><Icone d={SELOS[i]} /><b>{CURTAS[i]}</b></button>{i === n && <div className="duv__aqui"><h3>{a}</h3><p>{b}</p></div>}</li>)}</ul>
+        <ul>{FAQ.map(([a, b], i) => <li key={a}><button type="button" aria-pressed={i === n} onPointerEnter={e => { if (e.pointerType === 'mouse' && i !== n) { set(i) } }} onClick={() => { set(i) }}><Icone d={SELOS[i]} /><b>{CURTAS[i]}</b></button>{i === n && <div className="duv__aqui"><h3>{a}</h3><p>{b}</p></div>}</li>)}</ul>
       </div>
     </div></section>
   )

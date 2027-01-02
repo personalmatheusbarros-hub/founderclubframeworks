@@ -54,7 +54,7 @@ export default function App() {
         <Entregaveis />
         <Feira />
         <Visao />
-        <section id="lista" className="faixa fim" data-g="0"><Mapa /><div className="dentro lado">
+        <section className="faixa fim" data-g="0"><Mapa /><div id="lista" className="dentro lado">
           <div><h2>Você já leu o mapa. Agora venha <em>andar.</em></h2><p className="sub">Isto não é um curso. É um mapa. E o próximo passo é um treinamento ao vivo em que você vende, erra, recebe correção na hora e tenta de novo. Depois, quatro semanas de acompanhamento.</p></div>
           <Lista c={campos} set={setCampos} /></div></section>
         <Perguntas />

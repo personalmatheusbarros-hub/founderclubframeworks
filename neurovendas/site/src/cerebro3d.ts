@@ -11,7 +11,7 @@ export const ALVOS: { p: [number, number, number]; yaw: number }[] = [
 const ORIGEM = [0, -16, -12], E = 1 / 62
 const V = (r: number, a: number, s: number) => new Vector3(r * E, (s - 14) * E, -(a + 17) * E)
 
-function superficie(fino: boolean) {
+export function superficie(fino: boolean) {
   const bruto = atob(MALHA), by = new Uint8Array(bruto.length)
   for (let i = 0; i < bruto.length; i++) by[i] = bruto.charCodeAt(i)
   const NV = 10242, NF = 20480
