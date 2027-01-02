@@ -2,10 +2,10 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { DIAS, FAQ, GATILHOS, MUDA, VIAS } from './dados'
 import type { montaCerebro } from './cerebro3d'
 import type { montaMultidao } from './fundos'
-import type { montaOlho } from './olho3d'
 import { montaCerebro as criaCerebro } from './cerebro3d'
 import { montaMapa, montaMultidao as criaMultidao } from './fundos'
-import { montaOlho as criaOlho } from './olho3d'
+import olhoFoto from './olho.jpg?inline'
+import olhoVideo from './olho.mp4?inline'
 import { calmo } from './palco'
 import { ligaSom, toca } from './som'
 
@@ -120,14 +120,23 @@ export function Feira() {
   )
 }
 
-const PUPILA = [0.3, 0.72, 0.24, 0.6, 0.45]
+const PISCA = 0.75 // segundo do vídeo em que a pálpebra começa a fechar
 export function Visao() {
-  const [n, set] = useState(0), cv = useRef<HTMLCanvasElement>(null), olho = useRef<ReturnType<typeof montaOlho>>(null)
-  useEffect(() => { olho.current = criaOlho(cv.current!); return () => { olho.current?.fim(); olho.current = null } }, [])
-  const vai = (i: number) => { if (i === n) return; set(i); olho.current?.foca(PUPILA[i]); toca(i) }
+  const [n, set] = useState(0), video = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const v = video.current!
+    v.muted = true // o React não escreve o atributo, e sem ele o celular não toca sozinho
+    // o Safari não toca vídeo embutido como texto: vira um arquivo na memória
+    const [cab, dados] = olhoVideo.split(','), url = URL.createObjectURL(new Blob([Uint8Array.from(atob(dados), c => c.charCodeAt(0))], { type: cab.slice(5).split(';')[0] }))
+    v.src = url
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !calmo()) v.play().catch(() => {}); else v.pause() })
+    io.observe(v)
+    return () => { io.disconnect(); v.removeAttribute('src'); v.load(); URL.revokeObjectURL(url) }
+  }, [])
+  const vai = (i: number) => { if (i === n) return; set(i); toca(i); if (!calmo() && video.current!.readyState > 1) video.current!.currentTime = PISCA }
   return (
     <section id="visao" className="faixa" data-g="0"><div className="bloco visao">
-      <div className="visao__olho"><canvas ref={cv} aria-hidden="true" /></div>
+      <div className="visao__olho"><video ref={video} poster={olhoFoto} muted loop playsInline preload="auto" aria-label="Olho azul de uma mulher, bem de perto, piscando" /></div>
       <div className="visao__txt"><h2>Depois que você enxerga, não dá para desver</h2>
         <ul>{MUDA.map(([a, b], i) => <li key={a}><button type="button" aria-expanded={i === n} onPointerEnter={e => { if (e.pointerType === 'mouse') vai(i) }} onClick={() => vai(i)}><b>{a}</b><span><span>{b}</span></span></button></li>)}</ul></div>
     </div></section>

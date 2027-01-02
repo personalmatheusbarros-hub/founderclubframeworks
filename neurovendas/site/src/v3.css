@@ -62,10 +62,11 @@
 .varal button:hover{transform:translateY(8px) scale(1.06)}.varal__n{display:flex;justify-content:space-between;align-items:start}.varal b{font:400 92px/.72 var(--serif)}.varal__n svg{width:34px}.varal [aria-pressed=true]{background:linear-gradient(125deg,#efffc9,#b9f046 55%,#d8ff8a);color:#142100;transform:rotateY(360deg)}
 #feira{overflow-x:clip}.feira__conta{font-size:19px}
 
-/* olho */
-.visao{background:radial-gradient(70% 90% at 28% 50%,#12300a,#050c02 72%);border:1px solid rgba(200,255,92,.25);display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,3vw,50px);align-items:center;padding-left:0;min-height:min(820px,92svh)}
-.visao__olho{height:clamp(300px,50vw,720px)}.visao__olho canvas{width:100%;height:100%;display:block}.visao h2{font-size:clamp(42px,4.800vw,78px)}.visao ul{margin-top:30px}
-.visao li{border-top:1px solid var(--linha)}.visao li button{width:100%;text-align:left;border:0;background:none;padding:15px 0;transition:padding .5s var(--sai)}.visao li b{display:block;font:400 clamp(26px,2.2vw,34px)/1.1 var(--serif);color:var(--fraco);transition:color .3s}.visao li button>span{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--sai)}.visao li button>span>span{overflow:hidden;color:var(--mut)}.visao [aria-expanded=true]{padding-left:20px!important;box-shadow:inset 3px 0 0 var(--lima)}.visao [aria-expanded=true] b{color:var(--lima)}.visao [aria-expanded=true]>span{grid-template-rows:1fr!important;margin-top:6px}
+/* olho: o vídeo ocupa a caixa e some no escuro do lado do texto */
+.visao{background:#050a08;border:1px solid rgba(200,255,92,.25);display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(20px,3vw,50px);align-items:center;min-height:min(860px,92svh)}
+.visao__olho{position:absolute;inset:0 34% 0 0;z-index:-1;-webkit-mask:linear-gradient(90deg,#000 52%,rgba(0,0,0,.28) 80%,transparent);mask:linear-gradient(90deg,#000 52%,rgba(0,0,0,.28) 80%,transparent)}.visao__olho video{width:100%;height:100%;object-fit:cover;object-position:30% 50%;display:block}.visao__txt{grid-column:2}
+.visao h2{font-size:clamp(42px,4.800vw,78px)}.visao ul{margin-top:30px}
+.visao li{border-top:1px solid var(--linha)}.visao li button{width:100%;text-align:left;border:0;background:none;padding:15px 0;transition:padding .5s var(--sai)}.visao li b{display:block;font:400 clamp(26px,2.2vw,34px)/1.1 var(--serif);color:#c3ccbb;transition:color .3s}.visao li button>span{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--sai)}.visao li button>span>span{overflow:hidden;color:var(--mut)}.visao [aria-expanded=true]{padding-left:20px!important;box-shadow:inset 3px 0 0 var(--lima)}.visao [aria-expanded=true] b{color:var(--lima)}.visao [aria-expanded=true]>span{grid-template-rows:1fr!important;margin-top:6px}
 
 /* mapa no fundo */
 .fim{position:relative;overflow:hidden;isolation:isolate;background:#071203;min-height:100svh;display:grid;align-items:center}.fim::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 72% at 26% 50%,rgba(5,11,0,.78),rgba(5,11,0,0) 78%),linear-gradient(var(--bg),transparent 14% 86%,var(--bg))}.fim__mapa{position:absolute;inset:0;width:100%;height:100%;z-index:-2}.fim .dentro{width:100%}.fim .lista{background:#081104;box-shadow:0 50px 110px -20px #000}
@@ -78,7 +79,7 @@
 @media(max-width:1023px){
 .cer__info{width:40vw;top:auto;bottom:0}
 .conversa__topo,.gente,.quadro,.visao,.gat__tela,.duv{grid-template-columns:minmax(0,1fr)}.conversa__topo .sub:first-child{margin-top:0}
-.visao{padding-left:clamp(28px,5vw,84px);padding-top:0}.visao__olho{height:62vw;margin-inline:calc(-1*clamp(28px,5vw,84px))}
+.visao{padding-top:0}.visao__olho{position:static;height:60vw;margin-inline:calc(-1*clamp(28px,5vw,84px));-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}.visao__txt{grid-column:1}
 .gat{height:auto}.gat [aria-expanded=true]{flex:none}.gat button{min-height:76px}.gat button[aria-expanded=false]{flex-direction:row;align-items:center;justify-content:flex-start;gap:18px}.gat [aria-expanded=false] .gat__des{width:44px;flex:none;margin:0}.gat [aria-expanded=true] .gat__des{max-width:150px;margin-bottom:20px}.gat button:hover{transform:none}
 .duv__tela{display:none}.duv__aqui{display:block;padding:24px 8px 18px}.duv ul{grid-template-columns:1fr}.duv li button{min-height:84px;height:auto;flex-direction:row;align-items:center;justify-content:flex-start}.duv li svg{width:34px}
 }
