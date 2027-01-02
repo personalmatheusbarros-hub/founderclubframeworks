@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { Banca } from './Banca'
 import { Conversa } from './Conversa'
 import { Entregaveis } from './Entregaveis'
 import { Luz } from './Luz'
@@ -46,6 +47,7 @@ export default function App() {
         <Gatilhos />
         <Datas />
         <Mitos />
+        <Banca />
         <section id="teste" className="faixa" data-g=".6"><div className="dentro"><h2 className="meio">Como você vende?</h2><Teste r={respostas} set={setRespostas} /></div></section>
         <Entregaveis />
         <Feira />
@@ -57,7 +59,7 @@ export default function App() {
       </main>
       <footer className="dentro rodape">
         <details><summary>Fontes</summary><ul>{FONTES.map(([t, u]) => <li key={u}><a href={u}>{t}</a></li>)}</ul></details>
-        <details><summary>Privacidade</summary><p>Matheus Barros é o responsável pelos dados desta lista. Seu nome, seu WhatsApp e sua resposta servem só para falar com você sobre o treinamento. Você pode sair da lista e pedir para apagar seus dados quando quiser.</p></details>
+        <details><summary>Privacidade</summary><p>Seu nome, seu WhatsApp e sua resposta servem só para falar com você sobre o treinamento. Você pode sair da lista e pedir para apagar seus dados quando quiser.</p></details>
         <p>A ciência por trás do sim</p>
       </footer>
     </>
