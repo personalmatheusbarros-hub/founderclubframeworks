@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { CURIOSIDADES, PERFIS } from './dados'
+import DraggableWidgetGrid, { type WidgetItem } from './components/ui/draggable-widget-grid'
+import { PERFIS } from './dados'
 
-/** O painel em bento (o formato do Web3 Bento) com os experimentos de neurovendas no lugar da carteira. */
+/** O primeiro painel: os experimentos como widgets que a pessoa arrasta (o Draggable Widget Grid). */
 
 const LIMA = 'oklch(0.89 0.2 128)', LILAS = 'oklch(0.74 0.12 300)'
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)'
@@ -63,7 +64,7 @@ function Perfis({ on }: { on: boolean }) {
             const p = PERFIS[id], atras = 3 - pos
             return (
               <button key={id} type="button" className="w3b-card" aria-pressed={!atras} onClick={() => atras && set(o => [...o.filter(x => x !== id), id])}
-                style={{ top: pos * 40, zIndex: pos + 1, color: p.tinta, opacity: on ? 1 : 0, cursor: atras ? 'pointer' : 'default', transform: `translateX(-50%) scale(${1 - atras * 0.045}) translateY(${on ? 0 : 20}px)`, transition: `top 650ms cubic-bezier(.34,1.35,.64,1), transform 650ms cubic-bezier(.34,1.35,.64,1), opacity 500ms ease ${pos * 90}ms` }}>
+                style={{ top: `calc(${pos} * var(--sep, 40px))`, zIndex: pos + 1, color: p.tinta, opacity: on ? 1 : 0, cursor: atras ? 'pointer' : 'default', transform: `translateX(-50%) scale(${1 - atras * 0.045}) translateY(${on ? 0 : 20}px)`, transition: `top 650ms cubic-bezier(.34,1.35,.64,1), transform 650ms cubic-bezier(.34,1.35,.64,1), opacity 500ms ease ${pos * 90}ms` }}>
                 <span className="w3b-card__ratio"><span className="w3b-card__fill">
                   <span aria-hidden="true" className="w3b-face" style={{ backgroundImage: `linear-gradient(180deg, oklch(1 0 0 / .3) 0%, transparent 34%), radial-gradient(110% 90% at 100% 0%, ${p.cor2} 0%, transparent 60%), linear-gradient(135deg, ${p.cor} 0%, ${p.cor2} 100%)` }}><span className="w3b-holo" style={{ backgroundPosition: `${brilho + atras * 18}% 0` }} /></span>
                   <span className="w3b-face__top"><span className="w3b-face__name"><span>O {p.nome}</span></span><span className="w3b-face__last4">{id + 1}/4</span></span>
@@ -71,7 +72,7 @@ function Perfis({ on }: { on: boolean }) {
               </button>
             )
           })}
-          <div aria-hidden="true" className="w3b-cards__spacer" style={{ marginTop: 120 }}><div /></div>
+          <div aria-hidden="true" className="w3b-cards__spacer" style={{ marginTop: 'calc(3 * var(--sep, 40px))' }}><div /></div>
         </div>
         <div className="w3b-cards__panel nv-perfil" aria-live="polite"><p>{f.forca}</p><p>Custa caro: {f.custo.toLowerCase()}</p></div>
       </div>
@@ -171,35 +172,24 @@ function Cerveja() {
   )
 }
 
-function Sapato({ on }: { on: boolean }) {
-  return (
-    <Tile c="w3b-blocks" t="O mesmo sapato, numa loja de luxo de mentira" a={<span className="w3b-tag">2018</span>}>
-      <div className="w3b-blocks__top"><div><p className="w3b-figure">US$ 20 → US$ 640</p><p className="w3b-small">na etiqueta. Teve gente pagando centenas</p></div><p className="w3b-small">até 32x</p></div>
-      <div className="w3b-blocks__bars" aria-hidden="true">{Array.from({ length: 32 }, (_, i) => <span key={i} style={{ height: on ? `${((i + 1) / 32) * 100}%` : '3%', background: i ? LILAS : LIMA, opacity: i ? 0.25 + i / 45 : 1, transition: `height 900ms ${EASE} ${i * 18}ms` }} />)}</div>
-      <dl className="w3b-blocks__stats"><div><dt>A loja</dt><dd>“Palessi”</dd></div><div><dt>Quem fez</dt><dd>Payless</dd></div><div><dt>Depois</dt><dd>devolveu</dd></div></dl>
-    </Tile>
-  )
-}
-
-function Curiosidades() {
-  const [ab, set] = useState(0)
-  return (
-    <Tile c="w3b-activity" t="O que faz você gastar mais" a={<span className="w3b-tag">toque para virar</span>}>
-      <ul className="w3b-activity__list">{CURIOSIDADES.map((c, i) => (
-        <li key={c.titulo} className="nv-cur"><button type="button" aria-expanded={ab === i} onClick={() => set(ab === i ? -1 : i)}>
-          <span className="w3b-activity__icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={c.icone} /></svg></span>
-          <span className="nv-cur__t"><b>{c.titulo}</b><small>{c.detalhe}</small></span><span className="nv-cur__v">{c.valor}</span></button>
-          {ab === i && <p className="nv-cur__d"><span><b style={{ color: LIMA }}>Se você vende</b>{c.vende}</span><span><b style={{ color: LILAS }}>Se você compra</b>{c.compra}</span></p>}
-        </li>))}</ul>
-    </Tile>
-  )
-}
-
+const W: (WidgetItem & { lado: WidgetItem['size'] })[] = [
+  { id: 'violinista', size: 'lg', lado: 'lg', label: 'Um gênio no metrô' },
+  { id: 'perfis', size: 'tall', lado: 'lg', label: 'Quem vende' },
+  { id: 'fala', size: 'sm', lado: 'lg', label: 'Quanto o vendedor falou' },
+  { id: 'semdecisao', size: 'sm', lado: 'lg', label: 'Negócios que ficam sem resposta' },
+  { id: 'silencio', size: 'tall', lado: 'lg', label: 'Você aguenta?' },
+  { id: 'cerveja', size: 'wide', lado: 'wide', label: 'A mesma cerveja' },
+  { id: 'musica', size: 'lg', lado: 'lg', label: 'Trocaram a música. Mudou o vinho.' },
+]
 export function PainelDoSim() {
   const [ref, on] = useVisto()
+  const [cel, setCel] = useState(() => innerWidth < 1024)
+  useEffect(() => { const f = () => setCel(innerWidth < 1024); addEventListener('resize', f); return () => removeEventListener('resize', f) }, [])
+  const ver: Record<string, ReactNode> = { violinista: <Violinista on={on} />, perfis: <Perfis on={on} />, fala: <Fala on={on} />, semdecisao: <SemDecisao on={on} />, silencio: <Silencio />, cerveja: <Cerveja />, musica: <Musica on={on} /> }
   return (
-    <div className="w3b" ref={ref}><div className="w3b-grid">
-      <Violinista on={on} /><Perfis on={on} /><Fala on={on} /><Musica on={on} /><SemDecisao on={on} /><Silencio /><Cerveja /><Sapato on={on} /><Curiosidades />
-    </div></div>
+    <div className="w3b painel" ref={ref}>
+      <p className="painel__dica"><span>Arraste os blocos e monte o seu painel.</span><span>Segure um bloco e arraste para montar o seu painel.</span></p>
+      <DraggableWidgetGrid key={cel ? 'cel' : 'tela'} items={cel ? W.map(x => ({ ...x, size: x.lado })) : W} maxColumns={cel ? 2 : 4} cellSize={cel ? 380 : 300} gap={14} radius={28} renderItem={x => ver[x.id]} />
+    </div>
   )
 }

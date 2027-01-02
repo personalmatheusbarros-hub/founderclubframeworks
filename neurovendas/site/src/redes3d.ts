@@ -1,8 +1,7 @@
 import { AdditiveBlending, BufferAttribute, BufferGeometry, Group, Mesh, PerspectiveCamera, Points, Scene, ShaderMaterial, Vector3, WebGLRenderer } from 'three'
-import { superficie } from './cerebro3d'
-import { anima, calmo, sorteio } from './palco'
+import { anima, sorteio } from './palco'
 
-/** Fundo do fim da página: uma mata de neurônios, com sinais correndo pelos ramos, e um cérebro azul com uma onda de luz. */
+/** Fundo do fim da página: uma mata de neurônios verde-escura, com sinais correndo pelos ramos. */
 const RUIDO = `float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float ru(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}`
 const NEU_V = `attribute float ao,fase,miel;varying vec3 vN,vP,vW;varying float vA,vF,vM;void main(){vA=ao;vF=fase;vM=miel;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vec4 m=viewMatrix*w;vP=m.xyz;vN=normalMatrix*normal;gl_Position=projectionMatrix*m;}`
@@ -11,23 +10,15 @@ void main(){float corpo=smoothstep(.9,.0,vA);vec3 q=vW*mix(9.,15.,corpo);float r
 vec3 n=normalize(normalize(vN)-g*(1.15-.8*vM)),v=normalize(-vP);
 
 vec3 L=normalize(vec3(.55,.8,.25));float d=max(dot(n,L),0.),b=pow(1.-max(dot(n,v),0.),2.4);
-vec3 base=mix(vec3(.38,.27,.29),vec3(.62,.44,.3),corpo*.8);base=mix(base,vec3(.55,.42,.5),vM);
+vec3 base=mix(vec3(.13,.24,.1),vec3(.2,.34,.12),corpo*.8);base=mix(base,vec3(.18,.3,.17),vM);
 vec3 c=base*(.09+d*.85)*(.6+.5*r0);
-c+=vec3(1.,.72,.5)*b*.5*(.35+max(n.y,0.));c+=pow(max(dot(reflect(-L,n),v),0.),24.)*(.16+.4*vM)*vec3(1.,.9,.8);
-c+=vec3(1.,.5,.1)*corpo*max(-n.y*.7+.25,0.)*(.75+.35*sin(uT*1.1+vF*20.));
+c+=vec3(.5,.9,.3)*b*.26*(.35+max(n.y,0.));c+=pow(max(dot(reflect(-L,n),v),0.),24.)*(.16+.4*vM)*vec3(.7,1.,.55);
+c+=vec3(.3,.7,.1)*corpo*max(-n.y*.7+.25,0.)*(.3+.16*sin(uT*1.1+vF*20.));
 float s=fract(uT*.16-vA*.11+vF);float pul=pow(smoothstep(.93,.98,s)*smoothstep(1.,.98,s),1.3)*(.35+.65*b+.3*d);
-c+=mix(vec3(1.,.55,.15),vec3(.35,.75,1.),step(.5,fract(vF*7.)))*pul*2.3;
+c+=vec3(.62,1.,.2)*pul*1.5;
 float m=distance(vW.xy,uMouse.xy);c+=vec3(.75,1.,.35)*exp(-m*m*1.1)*.22*(.3+b*2.);
-float nev=smoothstep(8.,22.,-vP.z);c=mix(c,vec3(.085,.05,.045),nev);
+float nev=smoothstep(8.,22.,-vP.z);c=mix(c,vec3(.02,.043,.004),nev);
 gl_FragColor=vec4(pow(c,vec3(.86)),1.);}`
-const CER_V = `attribute float sulco;varying vec3 vN,vP,vO;varying float vS;void main(){vS=sulco;vO=position;vec4 m=modelViewMatrix*vec4(position,1.);vP=m.xyz;vN=normalMatrix*normal;gl_Position=projectionMatrix*m;}`
-const CER_F = `precision highp float;uniform float uT;varying vec3 vN,vP,vO;varying float vS;${RUIDO}
-void main(){vec3 n=normalize(vN),v=normalize(-vP);float b=pow(1.-max(dot(n,v),0.),2.2),vale=smoothstep(-.3,.8,vS);
-vec3 c=vec3(.035,.12,.3)*(.25+.9*max(dot(n,normalize(vec3(-.4,.8,.5))),0.))*(1.-vale*.72);c+=vec3(.2,.55,1.)*b*.85;
-float onda=mod(uT*.42,4.4)-2.2;float d=vO.z+.35*sin(vO.y*2.2)+(ru(vO*3.2)-.5)*.5-onda;
-float l=exp(-d*d*16.)*(1.-vale*.85);c+=vec3(1.,.55,.2)*l*1.05+vec3(1.,.8,.55)*pow(l,4.)*.35;
-gl_FragColor=vec4(c,1.);}`
-
 export function montaRedes(cv: HTMLCanvasElement) {
   let rd: WebGLRenderer
   try { rd = new WebGLRenderer({ canvas: cv, alpha: true, antialias: true }) } catch { return () => {} }
@@ -81,24 +72,21 @@ export function montaRedes(cv: HTMLCanvasElement) {
   g.setIndex(new BufferAttribute(new Uint32Array(idx), 1))
   const u = { uT: { value: 0 }, uMouse: { value: new Vector3(99, 99, 0) }, uPx: { value: 1 } }
   const mata = new Group(), rede = new Mesh(g, new ShaderMaterial({ uniforms: u, vertexShader: NEU_V, fragmentShader: NEU_F })); rede.frustumCulled = false; mata.add(rede); cena.add(mata)
-  const geo = superficie(largo), cerebro = new Mesh(geo, new ShaderMaterial({ uniforms: u, vertexShader: CER_V, fragmentShader: CER_F })); cena.add(cerebro)
+  
   // poeira no ar
   const pp = new Float32Array(260 * 3).map((_, i) => (sorte() - 0.5) * [22, 13, 12][i % 3]), pg = new BufferGeometry(); pg.setAttribute('position', new BufferAttribute(pp, 3))
-  cena.add(new Points(pg, new ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, blending: AdditiveBlending, vertexShader: `uniform float uT,uPx;varying float vA;void main(){vec3 p=position;p.y+=sin(uT*.2+p.x*3.)*.4;p.x+=cos(uT*.15+p.y*2.)*.3;vec4 m=modelViewMatrix*vec4(p,1.);vA=.25+.3*sin(uT+position.x*9.);gl_PointSize=.07*uPx/-m.z;gl_Position=projectionMatrix*m;}`, fragmentShader: `precision mediump float;varying float vA;void main(){float d=length(gl_PointCoord-.5)*2.;float a=pow(max(0.,1.-d),2.)*vA;gl_FragColor=vec4(vec3(1.,.75,.5),a);}` })))
+  cena.add(new Points(pg, new ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, blending: AdditiveBlending, vertexShader: `uniform float uT,uPx;varying float vA;void main(){vec3 p=position;p.y+=sin(uT*.2+p.x*3.)*.4;p.x+=cos(uT*.15+p.y*2.)*.3;vec4 m=modelViewMatrix*vec4(p,1.);vA=.25+.3*sin(uT+position.x*9.);gl_PointSize=.07*uPx/-m.z;gl_Position=projectionMatrix*m;}`, fragmentShader: `precision mediump float;varying float vA;void main(){float d=length(gl_PointCoord-.5)*2.;float a=pow(max(0.,1.-d),2.)*vA;gl_FragColor=vec4(vec3(.6,1.,.3),a*.6);}` })))
 
-  const quieto = calmo(), caixa = cv.parentElement!; let W = 0, H = 0, mx = 0, my = 0, sx = 0, sy = 0
+  const caixa = cv.parentElement!; let W = 0, H = 0, mx = 0, my = 0, sx = 0, sy = 0
   const laco = anima(cv, t => {
     const w = cv.clientWidth, h = cv.clientHeight
     if (w !== W || h !== H) { W = w; H = h; const dpr = Math.min(devicePixelRatio, largo ? 1.35 : 1.5); rd.setPixelRatio(dpr); rd.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); u.uPx.value = h * dpr }
     sx += (mx - sx) * 0.05; sy += (my - sy) * 0.05; u.uT.value = t
     cam.position.set(sx * 0.7 + Math.sin(t * 0.11) * 0.35, sy * 0.4, 13.5); cam.lookAt(0, 0, 0)
-    const alto = 9.8, lado = alto * cam.aspect, e = Math.min(1.25, lado / 3.5)
-    // o cérebro fica no espaço livre do alto da seção
-    cerebro.scale.setScalar(e); cerebro.position.set(0, alto / 2 - (parseFloat(getComputedStyle(caixa).getPropertyValue('--vao')) || 400) * 0.56 * (alto / h), 0.6); cerebro.rotation.set(0.1, 1.9 + (quieto ? 0 : t * 0.16), 0)
     mata.rotation.y = Math.sin(t * 0.07) * 0.05
     rd.render(cena, cam)
   }, 40)
   const move = (ev: PointerEvent) => { const r = cv.getBoundingClientRect(); mx = ((ev.clientX - r.left) / r.width) * 2 - 1; my = 1 - ((ev.clientY - r.top) / r.height) * 2; u.uMouse.value.set(mx * 4.9 * cam.aspect, my * 4.9, 0) }
   caixa.addEventListener('pointermove', move)
-  return () => { caixa.removeEventListener('pointermove', move); laco.fim(); rd.dispose(); g.dispose(); geo.dispose() }
+  return () => { caixa.removeEventListener('pointermove', move); laco.fim(); rd.dispose(); g.dispose() }
 }

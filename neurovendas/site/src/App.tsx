@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Banca } from './Banca'
 import { Conversa } from './Conversa'
+import { Gasto, Sapato } from './Gasto'
 import { Entregaveis } from './Entregaveis'
 import { Luz } from './Luz'
 import { PainelDoSim } from './PainelDoSim'
@@ -39,7 +40,9 @@ export default function App() {
           <p>Aprenda tudo sobre ciência e comportamento de vendas.</p>
           <MetalButton href="#teste">Descobrir como eu vendo</MetalButton>
         </section>
-        <section id="painel" className="faixa" data-g=".22"><div className="dentro"><h2>Por dentro de um sim</h2><p className="sub">Oito experimentos e um desafio. Mexa em tudo.</p><PainelDoSim /></div></section>
+        <section id="painel" className="faixa" data-g=".22"><div className="dentro"><h2>Por dentro de um sim</h2><p className="sub">Seis experimentos e um desafio. Mexa em tudo.</p><PainelDoSim /></div></section>
+        <Gasto />
+        <Sapato />
         <section id="conversa" className="faixa faixa--larga" data-g=".08">
           <div className="conversa__topo"><h2>Tudo muda no “vou pensar”</h2><div><p className="sub">Antes de querer, o cliente tem medo de ficar sem. Depois de querer, ele tem medo de errar.</p><p className="sub">Escolha o que o vendedor faz e passe o dedo pela conversa.</p></div></div>
           <Conversa /><p className="nota">Os valores são uma ilustração, não uma medição.</p></section>
@@ -50,7 +53,7 @@ export default function App() {
         <Datas />
         <Mitos />
         <Banca />
-        <section id="teste" className="faixa" data-g="0"><div className="bloco bloco--lima quadro"><div className="quadro__txt"><h2>Como você vende?</h2><p>Quer descobrir? Vem comigo. São seis perguntas rápidas e, no fim, você vê o seu jeito de vender.</p></div><Teste r={respostas} set={setRespostas} /></div></section>
+        <section id="teste" className="vende" data-g="0"><div className="vende__cx"><h2>Como você vende?</h2><Teste r={respostas} set={setRespostas} /></div></section>
         <Entregaveis />
         <Feira />
         <Visao />
@@ -73,10 +76,10 @@ const bi = (n: number) => n.toLocaleString('pt-BR', { minimumFractionDigits: 1, 
 function Datas() {
   const [ano, setAno] = useState(true)
   return (
-    <section id="datas" className="faixa" data-g="0"><div className="bloco bloco--claro"><h2>As datas que mais vendem</h2><div className="lado">
-      <div><h3>O Natal vale mais de sete Dias das Mães</h3><p className="sub">“Não posso errar com quem eu amo.” Cada data mexe com um medo diferente.</p><p className="nota">Projeções da CNC para o varejo brasileiro em 2026.</p></div>
+    <section id="datas" className="faixa faixa--larga" data-g="0">
+      <div className="datas__topo"><h2>As datas que mais vendem</h2><div><h3>O Natal vale mais de sete Dias das Mães</h3><p className="sub">“Não posso errar com quem eu amo.” Cada data mexe com um medo diferente.</p></div></div>
       <ProgressMetricCard title="R$ bilhões por data" data={CALENDARIO} theme="dark" defaultView="bar" valueFormatter={bi} percent={ano ? '7,2x' : '12,2x'} delta={ano ? '7,2x' : '12,2x'} deltaLabel={ano ? 'o Dia das Mães' : 'o Dia dos Pais'} period="As cinco datas" periodOptions={[{ label: 'As cinco datas' }, { label: 'Segundo semestre', points: 3 }]} onPeriodChange={o => setAno(!o.points)} className="datas" />
-    </div></div></section>
+      <p className="nota">Projeções da CNC para o varejo brasileiro em 2026.</p></section>
   )
 }
 
@@ -85,11 +88,13 @@ function Mitos() {
   const m = MITOS[n]
   const responde = (v: boolean) => { setDisse(v); if (v === m[1]) setCertas(c => c + 1) }
   return (
-    <section id="ciencia" className="faixa" data-g=".5"><div className="bloco bloco--quiz"><div className="quiz__topo"><p className="quiz__selo">Quiz</p><p>Responda rápido</p><div className="quiz__pts" aria-hidden="true">{MITOS.map((_, i) => <i key={i} className={i < n ? 'foi' : i === n ? 'on' : ''} />)}</div></div><h2 className="meio">É ciência ou é conversa?</h2>
+    <section id="ciencia" className="quiz" data-g=".6">
+      <h2>Quiz</h2><p className="quiz__ja">Responda rápido</p><p className="quiz__q">É ciência ou é conversa?</p>
       <div className="jogo">{n < MITOS.length
         ? <><p className="jogo__n">{n + 1} de {MITOS.length}</p><p className="jogo__f">“{m[0]}”</p><div aria-live="polite">{disse === null ? <div className="jogo__b"><button type="button" onClick={() => responde(true)}>É ciência</button><button type="button" onClick={() => responde(false)}>É conversa</button></div> : <><p className="jogo__r"><b>{disse === m[1] ? 'Acertou.' : 'Essa engana muita gente.'} {m[1] ? 'É ciência.' : 'É conversa.'}</b> {m[2]}</p><div className="jogo__b"><button type="button" onClick={() => { set(n + 1); setDisse(null) }}>{n + 1 < MITOS.length ? 'Próxima' : 'Ver resultado'}</button></div></>}</div></>
         : <><p className="jogo__f">Você acertou {certas} de {MITOS.length}</p><div className="jogo__b"><button type="button" onClick={() => { set(0); setCertas(0) }}>Jogar de novo</button></div></>}</div>
-    </div></section>
+      <div className="quiz__pts" aria-hidden="true">{MITOS.map((_, i) => <i key={i} className={i < n ? 'foi' : i === n ? 'on' : ''} />)}</div>
+    </section>
   )
 }
 

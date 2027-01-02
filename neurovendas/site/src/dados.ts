@@ -12,19 +12,18 @@ export const QUIZ: [string, string[]][] = [
   ['O cliente fica em silêncio. Você:', ['Aproveita e fecha', 'Puxa outro assunto', 'Dá mais uma informação', 'Espera']],
   ['O que mais te elogiam?', ['Garra', 'Simpatia', 'Conhecimento', 'Saber ouvir']],
 ]
-export const CURIOSIDADES = [
-  { icone: 'M3 17c3-6 15-6 18 0M7 13v4M17 13v4M12 11.5V17', titulo: 'O aeroporto', detalhe: '10% mais tempo, 6% mais receita', valor: '+6%', vende: 'Dê um motivo para a pessoa ficar.', compra: 'Entre com lista e hora para sair.' },
-  { icone: 'M12 3v18M3 12h18M6 6l12 12M18 6 6 18', titulo: 'A provinha', detalhe: 'Pizza com degustação, dado de quem degusta', valor: '+600%', vende: 'A prova derruba o risco.', compra: 'Prove e decida no fim do corredor.' },
-  { icone: 'M12 5v14m0 0-6-6m6 6 6-6', titulo: 'A fome', detalhe: 'Gasto de 81 clientes, sem contar comida', valor: '+64%', vende: 'Não explore. Venda para quem está bem.', compra: 'Coma antes de sair.' },
-  { icone: 'M12 3 4 7l8 4 8-4-8-4ZM4 12l8 4 8-4M4 17l8 4 8-4', titulo: 'O cartão', detalhe: 'Ativa mais a recompensa que o dinheiro', valor: '+ desejo', vende: 'Facilite para quem já decidiu.', compra: 'Imagine as notas saindo da mão.' },
+// com: o índice de quem passou pela experiência, com 100 para quem não passou. null: o estudo não mediu gasto
+export const CURIOSIDADES: { titulo: string; valor: string; com: number | null; base: string; depois: string; detalhe: string; vende: string; compra: string }[] = [
+  { titulo: 'A provinha', valor: '+600%', com: 700, base: 'Sem provar', depois: 'Com degustação', detalhe: 'Venda de pizza com degustação. O número é de uma empresa que vende degustação.', vende: 'A prova derruba o risco.', compra: 'Prove e decida no fim do corredor.' },
+  { titulo: 'A fome', valor: '+64%', com: 164, base: 'Sem fome', depois: 'Com fome', detalhe: 'Gasto de 81 clientes de uma loja de departamentos, sem contar comida.', vende: 'Não explore. Venda para quem está bem.', compra: 'Coma antes de sair.' },
+  { titulo: 'O aeroporto', valor: '+6%', com: 106, base: 'Tempo normal', depois: '10% mais tempo', detalhe: 'Receita das lojas quando o passageiro fica 10% mais tempo.', vende: 'Dê um motivo para a pessoa ficar.', compra: 'Entre com lista e hora para sair.' },
+  { titulo: 'O cartão', valor: '+ desejo', com: null, base: 'Dinheiro', depois: 'Cartão', detalhe: 'No cérebro, o cartão ativou mais a área da recompensa do que o dinheiro. O estudo mediu o cérebro, não o valor gasto.', vende: 'Facilite para quem já decidiu.', compra: 'Imagine as notas saindo da mão.' },
 ]
 export const VIAS = [
-  { nome: 'Querer', frase: 'Eu quero', onde: 'Mesencéfalo até o núcleo accumbens', virar: 'Mostre o próximo passo, não tudo de uma vez.', d: 'M342 440C334 340 300 300 218 268', x: 218, y: 268 },
-  { nome: 'Doer', frase: 'E se der errado?', onde: 'Ínsula e amígdala', virar: 'Diminua o risco antes de diminuir o preço.', d: 'M342 440C336 360 320 290 268 218', x: 268, y: 218 },
-  { nome: 'Valer', frase: 'Vale a pena', onde: 'Pré-frontal medial e orbitofrontal', virar: 'Mude com o que o produto é comparado.', d: 'M342 440C320 330 220 320 112 226', x: 112, y: 226 },
-  { nome: 'Lembrar', frase: 'Eu confio', onde: 'Hipocampo e pré-frontal lateral', virar: 'Ligue a algo que a pessoa já viveu.', d: 'M342 440C340 380 372 330 398 290', x: 398, y: 290 },
-  { nome: 'Repetir', frase: 'O de sempre', onde: 'Gânglios da base', virar: 'Entre na rotina, ou apareça quando ela quebra.', d: 'M342 440C346 340 352 270 330 186', x: 330, y: 186 },
-  { nome: 'Frear', frase: 'Deixa eu pensar', onde: 'Córtex pré-frontal', virar: 'Dê espaço. Um sim com calma tende a gerar menos arrependimento.', d: 'M342 440C350 250 260 150 160 142', x: 160, y: 142 },
+  { nome: 'Querer', frase: 'Eu quero', onde: 'Mesencéfalo até o núcleo accumbens', virar: 'Mostre o próximo passo, não tudo de uma vez.', cor: '#3df05a', x: 47, y: 47 },
+  { nome: 'Doer', frase: 'E se der errado?', onde: 'Ínsula e amígdala', virar: 'Diminua o risco antes de diminuir o preço.', cor: '#ff5257', x: 55, y: 29 },
+  { nome: 'Valer', frase: 'Vale a pena', onde: 'Pré-frontal medial e orbitofrontal', virar: 'Mude com o que o produto é comparado.', cor: '#3d9bff', x: 39, y: 24 },
+  { nome: 'Lembrar', frase: 'Eu confio', onde: 'Hipocampo e pré-frontal lateral', virar: 'Ligue a algo que a pessoa já viveu.', cor: '#ffab2e', x: 68.5, y: 30 },
 ]
 export const GATILHOS = [
   ['O preço muda o gosto', 'O mesmo vinho pareceu melhor quando disseram que era mais caro.', 'Baixar o preço também comunica alguma coisa.'],
